@@ -183,3 +183,63 @@ svg.has-hover .anno.pitch:not(.hl) { opacity: 0.25; }
   font-weight: 700; text-decoration: none;
 }
 .game-cta-btn:hover { background: #c93a39; }
+
+/* ---------- Bigger text in the scroll steps (easier to read) ---------- */
+.step { font-size: 1.125rem; line-height: 1.55; }
+.step h2 { font-size: 1.65rem; line-height: 1.2; }
+@media (max-width: 800px) {
+  .step { font-size: 1.05rem; }
+  .step h2 { font-size: 1.4rem; }
+}
+
+/* ---------- Progress tracker on the right edge ---------- */
+.progress-nav {
+  position: fixed;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.progress-nav.show { opacity: 1; pointer-events: auto; }
+.progress-nav ol { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 22px; }
+/* The track behind the dots, and how far you've scrolled through the story */
+.progress-track, .progress-fill {
+  position: absolute; right: 6px; top: 6px; width: 2px; border-radius: 1px;
+}
+.progress-track { bottom: 6px; background: var(--border); }
+.progress-fill { height: 0; background: var(--brewers-navy); }
+.progress-nav li { display: flex; justify-content: flex-end; }   /* keep every dot on the line, whatever its label width */
+.progress-nav button {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  margin: 0; padding: 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: 0.8rem; color: var(--text-muted);
+  position: relative;
+}
+.progress-dot {
+  width: 14px; height: 14px; border-radius: 50%; flex: none;
+  background: var(--surface); border: 2px solid var(--border);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.progress-label {
+  white-space: nowrap; padding: 2px 8px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.95); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  opacity: 0; transform: translateX(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.progress-nav li.done .progress-dot { background: var(--brewers-navy); border-color: var(--brewers-navy); }
+.progress-nav li.current .progress-dot { border-color: var(--brewers-navy); transform: scale(1.25); }
+.progress-nav li.current .progress-label { opacity: 1; transform: none; color: var(--brewers-navy); font-weight: 700; }
+.progress-nav:hover .progress-label { opacity: 1; transform: none; }
+.progress-nav button:hover .progress-label, .progress-nav button:focus-visible .progress-label { color: var(--text); }
+@media (max-width: 800px) {
+  .progress-nav { right: 4px; }
+  .progress-nav ol { gap: 14px; }
+  .progress-dot { width: 11px; height: 11px; }
+  .progress-label { display: none; }
+  .progress-nav li.current .progress-label { display: block; font-size: 0.7rem; }
+}
+/* Leave room on the right for the progress tracker's labels (wide windows have room to spare) */
+@media (min-width: 801px) and (max-width: 1500px) {
+  .steps { padding-right: 96px; }
+}
