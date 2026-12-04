@@ -243,3 +243,21 @@ svg.has-hover .anno.pitch:not(.hl) { opacity: 0.25; }
 @media (min-width: 801px) and (max-width: 1500px) {
   .steps { padding-right: 96px; }
 }
+
+/* ---------- About us (after the story) ---------- */
+.about { max-width: 900px; margin: 0 auto; padding: 48px 16px 8px; }
+.about h2 { margin: 0 0 8px; color: var(--brewers-navy); font-size: 1.8rem; }
+.about-dek { font-size: 1.05rem; margin: 0 0 20px; }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.about-card {
+  padding: 18px 20px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-top: 4px solid var(--brewers-navy);
+}
+.about-card h3 { margin: 0; font-size: 1.25rem; }
+.about-role { margin: 2px 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+.about-card p:last-child { margin-bottom: 0; }
+@media (max-width: 800px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about h2 { font-size: 1.5rem; }
+}
